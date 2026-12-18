@@ -73,12 +73,7 @@ function flatten(rows) {
   for (let i = 0; i < order.length; i++) remap[order[i]] = i;
   const ncols = colNames.length;
 
-  let header = '';
-  for (let i = 0; i < order.length; i++) {
-    if (i) header += ',';
-    header += esc(colNames[order[i]]);
-  }
-  const lines = [header + '\n'];
+  const lines = [order.map((i) => esc(colNames[i])).join(',') + '\n'];
 
   const avgCells = rows.length ? totalCells / rows.length : 0;
   if (avgCells * 2 >= ncols) {
